@@ -1,0 +1,40 @@
+{
+  "constants": {
+    "geometry": "central_bsm",
+    "L0_km": 40.0,
+    "n_swaps": 3,
+    "N_modes": 150,
+    "c_fiber_mps": 2.0e8,
+    "connector_loss_dB": 0.35,
+    "n_connectors": 20,
+    "splice_loss_dB": 0.06,
+    "n_splices": 100,
+    "filter_loss_dB": 2.0,
+    "kappa_mode": "power"
+  },
+  "marginals": [
+    {"key":"alpha_dB_per_km","unit":"dB/km","family":"TruncNorm","params":{"loc":0.20,"scale":0.02,"a":0.16,"b":0.26},"bounds":[0.16,0.26]},
+    {"key":"eta_s","unit":"","family":"Beta","params":{"a":2.0,"b":98.0},"bounds":[0.0,0.15]},
+    {"key":"eta_w","unit":"","family":"Beta","params":{"a":3.0,"b":17.0},"bounds":[0.02,0.40]},
+    {"key":"eta_r","unit":"","family":"Beta","params":{"a":3.0,"b":17.0},"bounds":[0.02,0.40]},
+    {"key":"eta_det","unit":"","family":"Beta","params":{"a":38.0,"b":6.0},"bounds":[0.70,0.98]},
+    {"key":"V0","unit":"","family":"Beta","params":{"a":40.0,"b":6.0},"bounds":[0.75,0.99]},
+    {"key":"T2_ms","unit":"ms","family":"LogNormal","params":{"mu_log":2.3026,"sigma_log":1.0},"bounds":[1.0,100.0]},
+    {"key":"p_dark","unit":"per_gate","family":"LogNormal","params":{"mu_log":-12.7169,"sigma_log":0.8},"bounds":[1e-7,1e-4]},
+    {"key":"raman_rate_per_ns","unit":"1/ns","family":"LogNormal","params":{"mu_log":-11.5129,"sigma_log":0.7},"bounds":[1e-7,1e-3]}
+  ],
+  "copula": {
+    "type": "gaussian",
+    "kendall_tau_pairs": [
+      ["eta_w","eta_r",0.25],
+      ["eta_det","V0",0.30],
+      ["alpha_dB_per_km","raman_rate_per_ns",0.25],
+      ["p_dark","eta_det",-0.25],
+      ["T2_ms","V0",0.15],
+      ["alpha_dB_per_km","V0",-0.15],
+      ["p_dark","V0",-0.15]
+    ]
+  },
+  "mc": {"samples":100000,"seed":2025,"backend":"numpy"},
+  "meta": {"schema_version": "1.0", "notes": "Munich ↔ Zurich; approx 320–380 km fiber; higher plant insertion and filtering."}
+}

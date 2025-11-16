@@ -1,0 +1,249 @@
+{
+  "marginals": [
+    {
+      "key": "alpha_dB_per_km",
+      "unit": "dB/km",
+      "family": "Normal",
+      "params": {
+        "mu": 0.2,
+        "sigma": 0.02
+      },
+      "bounds": [
+        0.0,
+        null
+      ]
+    },
+    {
+      "key": "L0_km",
+      "unit": "km",
+      "family": "Normal",
+      "params": {
+        "mu": 50.0,
+        "sigma": 5.0
+      },
+      "bounds": [
+        0.0,
+        null
+      ]
+    },
+    {
+      "key": "eta_s",
+      "unit": "frac",
+      "family": "Beta",
+      "params": {
+        "a": 9.0,
+        "b": 1.0,
+        "low": 0.5,
+        "high": 1.0
+      },
+      "bounds": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "key": "eta_w",
+      "unit": "frac",
+      "family": "Beta",
+      "params": {
+        "a": 9.0,
+        "b": 1.0,
+        "low": 0.5,
+        "high": 1.0
+      },
+      "bounds": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "key": "eta_r",
+      "unit": "frac",
+      "family": "Beta",
+      "params": {
+        "a": 9.0,
+        "b": 1.0,
+        "low": 0.5,
+        "high": 1.0
+      },
+      "bounds": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "key": "eta_det",
+      "unit": "frac",
+      "family": "Beta",
+      "params": {
+        "a": 17.0,
+        "b": 3.0,
+        "low": 0.7,
+        "high": 0.99
+      },
+      "bounds": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "key": "V0",
+      "unit": "vis",
+      "family": "Beta",
+      "params": {
+        "a": 8.0,
+        "b": 2.0,
+        "low": 0.7,
+        "high": 1.0
+      },
+      "bounds": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "key": "N_modes",
+      "unit": "count",
+      "family": "Const",
+      "params": {
+        "value": 50
+      },
+      "bounds": [
+        1.0,
+        null
+      ]
+    },
+    {
+      "key": "n_swaps",
+      "unit": "count",
+      "family": "Const",
+      "params": {
+        "value": 3
+      },
+      "bounds": [
+        0.0,
+        null
+      ]
+    },
+    {
+      "key": "kappa_power",
+      "unit": "power",
+      "family": "Const",
+      "params": {
+        "value": 1.0
+      },
+      "bounds": [
+        0.0,
+        null
+      ]
+    },
+    {
+      "key": "c_fiber_mps",
+      "unit": "m/s",
+      "family": "Const",
+      "params": {
+        "value": 200000000.0
+      },
+      "bounds": [
+        1000000.0,
+        null
+      ]
+    },
+    {
+      "key": "n_connectors",
+      "unit": "count",
+      "family": "Const",
+      "params": {
+        "value": 2
+      },
+      "bounds": [
+        0,
+        null
+      ]
+    },
+    {
+      "key": "connector_loss_dB",
+      "unit": "dB",
+      "family": "Const",
+      "params": {
+        "value": 0.5
+      },
+      "bounds": [
+        0.0,
+        null
+      ]
+    },
+    {
+      "key": "n_splices",
+      "unit": "count",
+      "family": "Const",
+      "params": {
+        "value": 5
+      },
+      "bounds": [
+        0,
+        null
+      ]
+    },
+    {
+      "key": "splice_loss_dB",
+      "unit": "dB",
+      "family": "Const",
+      "params": {
+        "value": 0.1
+      },
+      "bounds": [
+        0.0,
+        null
+      ]
+    },
+    {
+      "key": "filter_loss_dB",
+      "unit": "dB",
+      "family": "Const",
+      "params": {
+        "value": 0.0
+      },
+      "bounds": [
+        0.0,
+        null
+      ]
+    },
+    {
+      "key": "p_dark",
+      "unit": "prob",
+      "family": "Const",
+      "params": {
+        "value": 0.0
+      },
+      "bounds": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "key": "raman_rate_per_ns",
+      "unit": "prob/ns",
+      "family": "Const",
+      "params": {
+        "value": 0.0
+      },
+      "bounds": [
+        0.0,
+        null
+      ]
+    },
+    {
+      "key": "gate_ns",
+      "unit": "ns",
+      "family": "Const",
+      "params": {
+        "value": 1.0
+      },
+      "bounds": [
+        0.0,
+        null
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "name": "dlcz_M2_warm_vapor_Raman",
+  "description": "Warm vapor Raman memory preset (M2). Shorter coherence, higher Raman noise, shorter L0_km.",
+  "constants": {
+    "geometry": "central_bsm",
+    "L0_km": 20.0,
+    "n_swaps": 2,
+    "N_modes": 1,
+    "optical_losses": {
+      "eta_coupling": 0.88,
+      "eta_filter": 0.92,
+      "eta_fiber_splice": 0.995
+    },
+    "kappa_mode": "linear",
+    "c_fiber_mps": 200000000.0
+  },
+  "marginals": {
+    "alpha_dB_per_km": {
+      "family": "truncnorm",
+      "params": { "loc": 0.4, "scale": 0.06, "a": 0.0, "b": 2.0 },
+      "bounds": [0.0, 2.0],
+      "unit": "dB/km"
+    },
+    "eta_s": {
+      "family": "beta",
+      "params": { "a": 6.0, "b": 4.0, "loc": 0.0, "scale": 1.0 },
+      "bounds": [0.0, 1.0],
+      "unit": "efficiency"
+    },
+    "eta_w": {
+      "family": "beta",
+      "params": { "a": 5.0, "b": 3.0, "loc": 0.0, "scale": 1.0 },
+      "bounds": [0.0, 1.0],
+      "unit": "efficiency",
+      "notes": "Warm Raman typically has higher write/read coupling"
+    },
+    "eta_r": {
+      "family": "beta",
+      "params": { "a": 5.0, "b": 3.0, "loc": 0.0, "scale": 1.0 },
+      "bounds": [0.0, 1.0],
+      "unit": "efficiency"
+    },
+    "eta_det": {
+      "family": "beta",
+      "params": { "a": 7.0, "b": 3.5, "loc": 0.0, "scale": 1.0 },
+      "bounds": [0.0, 1.0],
+      "unit": "efficiency"
+    },
+    "V0": {
+      "family": "beta",
+      "params": { "a": 15.0, "b": 4.0, "loc": 0.0, "scale": 1.0 },
+      "bounds": [0.0, 1.0],
+      "unit": "visibility"
+    },
+    "T2_ms": {
+      "family": "lognormal",
+      "params": { "s": 0.6, "scale": 0.05 },
+      "bounds": [0.01, 1.0],
+      "unit": "ms",
+      "notes": "Warm Raman: shorter T2 (median ~0.05 ms)"
+    },
+    "p_dark": {
+      "family": "lognormal",
+      "params": { "s": 1.0, "scale": 5e-6 },
+      "bounds": [1e-8, 1e-3],
+      "unit": "per_window"
+    },
+    "raman_rate_per_ns": {
+      "family": "lognormal",
+      "params": { "s": 0.9, "scale": 1e-3 },
+      "bounds": [1e-7, 1e-1],
+      "unit": "per_ns",
+      "notes": "Higher Raman noise than cold-Rb"
+    }
+  },
+  "copula": {
+    "kendall_tau_pairs": [
+      ["eta_w", "eta_r", 0.45],
+      ["eta_det", "V0", 0.25],
+      ["alpha_dB_per_km", "raman_rate_per_ns", 0.30],
+      ["eta_w", "eta_s", 0.25]
+    ]
+  },
+  "mc": {
+    "samples": 100000,
+    "seed": 2025,
+    "backend": "numpy"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "constants": {
+    "geometry": "central_bsm",
+    "L0_km": 30.0,
+    "n_swaps": 2,
+    "N_modes": 100,
+    "c_fiber_mps": 2.0e8,
+    "connector_loss_dB": 0.30,
+    "n_connectors": 12,
+    "splice_loss_dB": 0.05,
+    "n_splices": 60,
+    "filter_loss_dB": 1.5,
+    "kappa_mode": "power"
+  },
+  "marginals": [
+    {"key":"alpha_dB_per_km","unit":"dB/km","family":"TruncNorm","params":{"loc":0.20,"scale":0.02,"a":0.16,"b":0.25},"bounds":[0.16,0.25]},
+    {"key":"eta_s","unit":"","family":"Beta","params":{"a":2.0,"b":98.0},"bounds":[0.0,0.15]},
+    {"key":"eta_w","unit":"","family":"Beta","params":{"a":8.0,"b":12.0},"bounds":[0.10,0.70]},
+    {"key":"eta_r","unit":"","family":"Beta","params":{"a":8.0,"b":12.0},"bounds":[0.10,0.70]},
+    {"key":"eta_det","unit":"","family":"Beta","params":{"a":38.0,"b":6.0},"bounds":[0.70,0.98]},
+    {"key":"V0","unit":"","family":"Beta","params":{"a":45.0,"b":5.0},"bounds":[0.80,0.995]},
+    {"key":"T2_ms","unit":"ms","family":"LogNormal","params":{"mu_log":0.0,"sigma_log":0.8},"bounds":[0.1,5.0]},
+    {"key":"p_dark","unit":"per_gate","family":"LogNormal","params":{"mu_log":-12.7169,"sigma_log":0.8},"bounds":[1e-7,1e-4]},
+    {"key":"raman_rate_per_ns","unit":"1/ns","family":"LogNormal","params":{"mu_log":-9.2103,"sigma_log":0.8},"bounds":[1e-6,1e-2]}
+  ],
+  "copula": {
+    "type": "gaussian",
+    "kendall_tau_pairs": [
+      ["eta_w","eta_r",0.30],
+      ["eta_det","V0",0.35],
+      ["alpha_dB_per_km","raman_rate_per_ns",0.20],
+      ["p_dark","eta_det",-0.20],
+      ["T2_ms","V0",0.10],
+      ["alpha_dB_per_km","V0",-0.10],
+      ["p_dark","V0",-0.10]
+    ]
+  },
+  "mc": {"samples":100000,"seed":2025,"backend":"numpy"},
+  "meta": {"schema_version": "1.0", "notes": "San Antonio ↔ Austin; approx 130–180 km fiber with moderate plant losses. Users may override any margin."}
+}

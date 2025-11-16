@@ -1,0 +1,175 @@
+{
+  "constants": {
+    "geometry": "central_bsm",
+    "L0_km": 30.0,
+    "n_swaps": 2,
+    "N_modes": 100,
+    "c_fiber_mps": 200000000.0,
+    "connector_loss_dB": 0.3,
+    "n_connectors": 4,
+    "splice_loss_dB": 0.05,
+    "n_splices": 20,
+    "filter_loss_dB": 1.0,
+    "kappa_mode": "power"
+  },
+  "marginals": [
+    {
+      "key": "alpha_dB_per_km",
+      "unit": "dB/km",
+      "family": "TruncNorm",
+      "params": {
+        "loc": 0.2,
+        "scale": 0.02,
+        "a": 0.16,
+        "b": 0.25
+      },
+      "bounds": [
+        0.16,
+        0.25
+      ]
+    },
+    {
+      "key": "eta_s",
+      "unit": "",
+      "family": "Beta",
+      "params": {
+        "a": 2.0,
+        "b": 98.0
+      },
+      "bounds": [
+        0.0,
+        0.15
+      ]
+    },
+    {
+      "key": "eta_w",
+      "unit": "",
+      "family": "Beta",
+      "params": {
+        "a": 8.0,
+        "b": 12.0
+      },
+      "bounds": [
+        0.1,
+        0.7
+      ]
+    },
+    {
+      "key": "eta_r",
+      "unit": "",
+      "family": "Beta",
+      "params": {
+        "a": 8.0,
+        "b": 12.0
+      },
+      "bounds": [
+        0.1,
+        0.7
+      ]
+    },
+    {
+      "key": "eta_det",
+      "unit": "",
+      "family": "Beta",
+      "params": {
+        "a": 38.0,
+        "b": 6.0
+      },
+      "bounds": [
+        0.7,
+        0.98
+      ]
+    },
+    {
+      "key": "V0",
+      "unit": "",
+      "family": "Beta",
+      "params": {
+        "a": 45.0,
+        "b": 5.0
+      },
+      "bounds": [
+        0.8,
+        0.995
+      ]
+    },
+    {
+      "key": "T2_ms",
+      "unit": "ms",
+      "family": "LogNormal",
+      "params": {
+        "mu_log": 0.0,
+        "sigma_log": 0.8
+      },
+      "bounds": [
+        0.1,
+        5.0
+      ]
+    },
+    {
+      "key": "p_dark",
+      "unit": "per_gate",
+      "family": "LogNormal",
+      "params": {
+        "mu_log": -12.716898269296165,
+        "sigma_log": 0.8
+      },
+      "bounds": [
+        1e-07,
+        0.0001
+      ]
+    },
+    {
+      "key": "raman_rate_per_ns",
+      "unit": "1/ns",
+      "family": "LogNormal",
+      "params": {
+        "mu_log": -9.210340371976182,
+        "sigma_log": 0.8
+      },
+      "bounds": [
+        1e-06,
+        0.01
+      ]
+    }
+  ],
+  "copula": {
+    "type": "gaussian",
+    "kendall_tau_pairs": [
+      [
+        "eta_w",
+        "eta_r",
+        0.3
+      ],
+      [
+        "eta_det",
+        "V0",
+        0.35
+      ],
+      [
+        "alpha_dB_per_km",
+        "raman_rate_per_ns",
+        0.2
+      ],
+      [
+        "p_dark",
+        "eta_det",
+        -0.2
+      ],
+      [
+        "T2_ms",
+        "V0",
+        0.1
+      ]
+    ]
+  },
+  "mc": {
+    "samples": 100000,
+    "seed": 2025,
+    "backend": "numpy"
+  },
+  "meta": {
+    "schema_version": "1.0",
+    "notes": "Literature-informed defaults; users may override interactively."
+  }
+}
